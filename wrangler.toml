@@ -1,0 +1,23 @@
+name = "r2-upload-worker"
+main = "index.ts"
+compatibility_date = "2025-01-01"
+
+# R2 Bucket binding (must match the binding name in the Worker code)
+[[r2_buckets]]
+binding = "MY_BUCKET"  # This matches env.MY_BUCKET in the Worker
+bucket_name = "haggle-image-uploads"
+
+# KV namespace for storing upload metadata
+[[kv_namespaces]]
+binding = "UPLOADS_KV"
+id = "cfd06820d4ed4290ab131842d6fda39"  # Create this first with: npx wrangler kv:namespace create "UPLOADS_KV"
+
+# Environment variables
+[vars]
+FRONTEND_URL = "http://localhost:3000"  # Your frontend URL
+PUBLIC_URL = "https://pub-12f9040e6e934025a9f53c78806dca57.r2.dev"  # Your R2 public bucket URL
+
+# Local development settings (optional)
+[dev]
+ip = "localhost"
+port = 8787
