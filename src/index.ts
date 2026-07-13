@@ -58,9 +58,7 @@ export default {
 		}
 
 		try {
-			const userId = await authenticateUser(request, env);
-
-			console.log('userId', userId);
+			const userId = await authenticateUser(request, env);			
 
 			if (!userId) {
 				return json(
@@ -91,9 +89,7 @@ export default {
 				404,
 				corsHeaders,
 			);
-		} catch (error) {
-			console.error(error);
-
+		} catch (error) {			
 			return json(
 				{
 					error: error instanceof Error ? error.message : 'Internal server error',
@@ -105,12 +101,9 @@ export default {
 	},
 };
 
-async function handlePresign(request: Request, userId: string, env: Env, corsHeaders: HeadersInit): Promise<Response> {
-	console.log(request);
+async function handlePresign(request: Request, userId: string, env: Env, corsHeaders: HeadersInit): Promise<Response> {	
 	try {
-		const body = (await request.json()) as PresignBody;
-
-		console.log(body);
+		const body = (await request.json()) as PresignBody;		
 
 		const { filename, fileType, fileSize } = body;
 
@@ -271,9 +264,7 @@ async function authenticateUser(request: Request, env: Env): Promise<string | nu
 	if (!authHeader?.startsWith('Bearer ')) {
 		return null;
 	}
-
-	const token = authHeader.substring(7);
-	console.log('token', token);
+	const token = authHeader.substring(7);	
 	const decoded = verifyAccessToken(token, env);
 
 	if (decoded.userId) {
