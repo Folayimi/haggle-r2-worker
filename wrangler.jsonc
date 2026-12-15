@@ -20,7 +20,7 @@
 	],
 	"vars": {
 		"R2_BUCKET_NAME": "haggle-image-uploads",
-		"FRONTEND_URL": "http://localhost:3000",
+		"FRONTEND_URL": "http://haggle.com.ng",
 		"PUBLIC_URL": "https://pub-12f9040e6e934025a9f53c78806dca57.r2.dev",
 		"CLOUDFLARE_ACCOUNT_ID": "1367f0809a8664a816e217098ad23a83",
 		"R2_ACCESS_KEY_ID": "2d02114cecfdfef3d487b9268d9478ff",

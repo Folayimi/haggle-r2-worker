@@ -14,7 +14,7 @@ id = "cfd06820d4ed4290ab131842d6fda39"  # Create this first with: npx wrangler k
 
 # Environment variables
 [vars]
-FRONTEND_URL = "http://localhost:3000"  # Your frontend URL
+FRONTEND_URL = "http://haggle.com.ng"  # Your frontend URL
 PUBLIC_URL = "https://pub-12f9040e6e934025a9f53c78806dca57.r2.dev"  # Your R2 public bucket URL
 
 # Local development settings (optional)
